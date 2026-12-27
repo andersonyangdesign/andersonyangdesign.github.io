@@ -1,4 +1,4 @@
-/* Pixel overworld: Maple Town — Tractian HQ, Porsche office (with its handling circuit behind it), GM HMI Lab. Exposes window.GAME
+/* Pixel overworld: Maple Town — Tractian HQ, Porsche office (with its handling circuit behind it), Georgia Tech. Exposes window.GAME
    World is 912×300; the 480×300 canvas is a camera window that follows the player. */
 (function(){
   const canvas = document.getElementById('game');
@@ -32,8 +32,8 @@
   mark(10,25,10,14);  // main plaza (Tractian)
   mark(15,16,8,10);   // branch toward Tractian entrance
   mark(25,37,11,14);  // Porsche plaza
-  mark(38,49,12,13);  // road east toward GM HMI Lab
-  mark(42,51,11,14);  // GM HMI Lab plaza
+  mark(38,49,12,13);  // road east toward Georgia Tech
+  mark(42,51,11,14);  // Georgia Tech plaza
 
   function drawTower(x0,x1,yTop,yBase,bandY){
     const w=x1-x0, h=yBase-yTop;
@@ -84,7 +84,8 @@
     L:["#..","#..","#..","#..","###"],
     A:[".#.","#.#","###","#.#","#.#"],
     B:["##.","#.#","##.","#.#","##."],
-    T:["###",".#.",".#.",".#.",".#."]
+    T:["###",".#.",".#.",".#.",".#."],
+    Y:["#.#","#.#",".#.",".#.",".#."]
   };
   function pText(str, x, y, color){
     let cx=x;
@@ -123,9 +124,9 @@
     px(x+5,y+11,2,1,'#151515'); px(x+15,y+11,2,1,'#151515');
   }
 
-  /* ============ GM HMI Lab — low studio with lit windows (local: x 352–468, base y 150) ============ */
+  /* ============ Georgia Tech — low studio with lit windows (local: x 352–468, base y 150) ============ */
   const HDX = 338;                    // world x shift (drawn in local 352..468 coords)
-  function drawHmiLab(){
+  function drawGatech(){
     ctx.save(); ctx.translate(HDX, 0);
     const S='rgba(22,42,52,.24)';
     ellipse(410,153,64,5,S); px(350,151,120,2,'rgba(22,42,52,.20)');
@@ -134,11 +135,11 @@
     px(353,81,114,1,'#6d7b85');
     px(444,75,12,7,'#dfe4e8'); px(444,74,12,1,'#6d7b85'); px(444,75,12,1,'#ffffff'); px(445,79,10,1,'#aab4bb');
     px(360,72,1,10,'#3c4a57'); px(359,71,3,2,'#e8622c');
-    /* sign band: GM tile + HMI LAB */
+    /* sign band: GT tile + GEORGIA TECH */
     px(356,88,108,20,'#e9edf0'); px(356,88,1,20,'#6d7b85'); px(463,88,1,20,'#8b98a1'); px(356,107,108,1,'#c3ccd2');
-    px(385,92,18,11,'#0b64ff'); px(385,92,18,1,'#3d86ff'); px(385,102,18,1,'#0a55d8');
-    pText('GM', 390, 95, '#ffffff');
-    pText('HMI LAB', 408, 95, '#2c3a47');
+    px(386,92,18,11,'#003057'); px(386,92,18,1,'#2a5580'); px(386,102,18,1,'#00223d');
+    pText('GT', 391, 95, '#e2c463');
+    pText('GEORGIA TECH', 410, 95, '#2c3a47');
     /* body */
     px(356,108,108,40,'#283744');
     for(const x of [356,375,393,411,429,447,462]){ px(x,108,2,40,'#e3e8ec'); px(x+1,108,1,40,'#bfc8cf'); }
@@ -455,7 +456,7 @@
       if(!lf){ px(x,y,2,T,'#c8a96a'); for(let i=0;i<T;i+=4) px(x+2,y+i,1,2,'#c8a96a'); }
       if(!rt){ px(x+T-2,y,2,T,'#c8a96a'); for(let i=2;i<T;i+=4) px(x+T-3,y+i,1,2,'#c8a96a'); }
     }
-    /* slim walk from the plaza up to GM HMI Lab's door */
+    /* slim walk from the plaza up to Georgia Tech's door */
     px(734,150,15,30,'#ead195'); px(734,150,15,2,'#f5dfa9');
     px(734,152,1,28,'#c8a96a'); px(748,152,1,28,'#c8a96a');
     seed = 991; for(let i=0;i<12;i++) px(736+(rnd()*10|0), 154+(rnd()*24|0), 2, 1, rnd()<.5?'#d7ba77':'#f5dfa9');
@@ -468,7 +469,7 @@
     px(740,246,34,54,'#7c5a31'); px(742,246,30,54,'#d9b165');
     for(let y=250;y<300;y+=7) px(742,y,30,2,'#9c763d');
     px(741,245,32,2,'#f0d28a'); px(756,246,3,54,'#8f6a38');
-    /* pond (right of GM HMI Lab) */
+    /* pond (right of Georgia Tech) */
     ellipse(866,90,44,27,'#245c7a');
     ellipse(838,108,20,15,'#245c7a');
     ellipse(866,90,40,23,'#4da7ea');
@@ -505,9 +506,9 @@
     px(238,152,26,8,'#ead195');
     px(238,152,26,1,'#c8a96a'); px(238,159,26,1,'#f5dfa9');
 
-    /* ============ Porsche office (middle) + GM HMI Lab (right) ============ */
+    /* ============ Porsche office (middle) + Georgia Tech (right) ============ */
     drawPorsche();
-    drawHmiLab();
+    drawGatech();
 
     /* trees */
     tree(162,58); tree(187,272); tree(330,236);
@@ -524,7 +525,7 @@
     flower(846,246,'#e0544e'); flower(898,212,'#f3b03e'); flower(812,144,'#e0544e');
     flower(232,250,'#e0544e');
 
-    /* signpost (Archive Cove) — on the plaza between Tractian HQ and GM HMI Lab */
+    /* signpost (Archive Cove) — on the plaza between Tractian HQ and Georgia Tech */
     ellipse(324,172,8,2,'#2c7a50');
     px(321,162,5,12,'#2a2723'); px(322,162,3,11,'#b98c52');
     px(308,148,32,14,'#2a2723'); px(310,150,28,10,'#e8c98b');
@@ -648,10 +649,10 @@
     if(nx>374&&nx<594&&ny<44) return true;                     // Porsche track grounds (behind the office)
     if(nx>180&&nx<304&&ny>22&&ny<154) return true;            // Tractian HQ
     if(nx>406&&nx<581&&ny>24&&ny<156) return true;            // Porsche office
-    if(nx>686&&nx<810&&ny>78&&ny<156) return true;            // GM HMI Lab
+    if(nx>686&&nx<810&&ny>78&&ny<156) return true;            // Georgia Tech
     if(nx>530&&nx<557&&ny>155&&ny<172) return true;           // red 911 out front
     if(((nx-806)/102)**2+((ny-302)/50)**2<1) return true;     // dock pond
-    if(((nx-866)/44)**2+((ny-90)/27)**2<1) return true;       // pond right of GM HMI Lab
+    if(((nx-866)/44)**2+((ny-90)/27)**2<1) return true;       // pond right of Georgia Tech
     if(((nx-838)/20)**2+((ny-108)/15)**2<1) return true;
     return false;
   }
@@ -660,7 +661,7 @@
   const HOTSPOTS = [
     {id:'tractian', x1:180, y1:22, x2:304, y2:158},
     {id:'porsche',  x1:374, y1:1, x2:594, y2:160},
-    {id:'hmi',      x1:686, y1:70, x2:810, y2:158},
+    {id:'gatech',   x1:686, y1:70, x2:810, y2:158},
     {id:'archive',  x1:303, y1:143, x2:345, y2:176}
   ];
   function hotspotAt(wx, wy){
@@ -669,7 +670,7 @@
   }
 
   const POIS = [
-    {z:'hmi',     x:741, y:176, r:42},
+    {z:'gatech',  x:741, y:176, r:42},
     {z:'porsche', x:508, y:186, r:44},
     {z:'intro',   x:354, y:192, r:62},
     {z:'now',     x:254, y:158, r:56},
@@ -696,7 +697,7 @@
     teleport(z){
       target = null;
       if(z==='porsche'){ player.x=508; player.y=190; }
-      else if(z==='hmi'){ player.x=741; player.y=186; }
+      else if(z==='gatech'){ player.x=741; player.y=186; }
       else if(z==='intro'){ player.x=336; player.y=206; }
       else if(z==='now'){ player.x=254; player.y=172; }
       else { player.x=196; player.y=204; }

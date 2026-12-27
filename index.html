@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anderson Yang — Product Designer & Builder</title>
-<meta name="description" content="Product Designer at Tractian in Atlanta. I design and build products people use — core platform features, new apps and games — after automotive HMI at Porsche and the GM HMI Lab. Click a building on the map to open the work.">
+<meta name="description" content="Product Designer at Tractian in Atlanta. I design and build products people use — core platform features, new apps and games — after automotive HMI at Porsche and Georgia Tech. Click a building on the map to open the work.">
 <meta name="author" content="Anderson Yang">
 <meta name="theme-color" content="#4faa6d">
 <link rel="canonical" href="https://www.andersonyang.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Anderson Yang">
 <meta property="og:title" content="Anderson Yang — Product Designer & Builder">
-<meta property="og:description" content="Product Designer at Tractian. Previously automotive HMI at Porsche and the GM HMI Lab. A pixel-art town you can walk through — click a building to open every project.">
+<meta property="og:description" content="Product Designer at Tractian. Previously automotive HMI at Porsche and Georgia Tech. A pixel-art town you can walk through — click a building to open every project.">
 <meta property="og:url" content="https://www.andersonyang.com/">
 <meta property="og:image" content="https://www.andersonyang.com/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@anderson_y1234">
 <meta name="twitter:title" content="Anderson Yang — Product Designer & Builder">
-<meta name="twitter:description" content="Product Designer at Tractian. Previously automotive HMI at Porsche and the GM HMI Lab. A pixel-art town you can walk through — click a building to open every project.">
+<meta name="twitter:description" content="Product Designer at Tractian. Previously automotive HMI at Porsche and Georgia Tech. A pixel-art town you can walk through — click a building to open every project.">
 <meta name="twitter:image" content="https://www.andersonyang.com/og-image.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
@@ -119,14 +119,14 @@
 </script>
 </head>
 <body>
-  <canvas id="game" aria-label="Pixel-art overworld: click a building to see the projects inside — Tractian HQ, the Porsche office with its race track, and the GM HMI Lab"></canvas>
+  <canvas id="game" aria-label="Pixel-art overworld: click a building to see the projects inside — Tractian HQ, the Porsche office with its race track, and Georgia Tech"></canvas>
   <div id="panelMount"></div>
 
   <noscript>
     <div class="nojs">
       <h1>Anderson Yang</h1>
       <p class="sub">Product Designer &amp; Builder · Atlanta</p>
-      <p>I design and build products people use — currently at Tractian (core platform features, new apps and games); before that automotive HMI at Porsche and the GM HMI Lab.</p>
+      <p>I design and build products people use — currently at Tractian (core platform features, new apps and games); before that automotive HMI at Porsche and Georgia Tech.</p>
       <p><a href="mailto:andersonyang0412@gmail.com">andersonyang0412@gmail.com</a> · <a href="https://www.linkedin.com/in/andyanghuaizhuo/">LinkedIn / Résumé</a> · <a href="https://github.com/andersonyangdesign">GitHub</a> · <a href="https://x.com/anderson_y1234">X</a> · <a href="https://tractian.com/en/flir-ace">FLIR ACE ↗</a></p>
       <p>The pixel-art map needs JavaScript to run. Enable it to walk through the town and open every case file.</p>
     </div>
@@ -138,7 +138,10 @@
   <script>
   /* clicking a building on the map opens its project list */
   window.addEventListener('world:open', e => {
-    if(window.MODALS && e.detail && e.detail.id) window.MODALS.open(e.detail.id);
+    if(!window.MODALS || !e.detail || !e.detail.id) return;
+    const id = e.detail.id;
+    /* world hotspots use short ids; building sheets are namespaced "b-…" so they never collide with project ids */
+    window.MODALS.open(id === 'archive' ? 'archive' : 'b-' + id);
   });
 
   (function(){
@@ -171,9 +174,9 @@
 
     /* ---------- HOME ---------- */
     const XP = [
-      {open:'flir', kind:'tr', logo:'tractian-white.svg', name:'Tractian', role:'Product Designer · Core platform, new apps &amp; games', yrs:'2025 — Now'},
-      {open:'porsche', kind:'po', logo:'porsche-crest.png', name:'Porsche Cars North America', role:'Interaction Design Intern · UX audits, My Porsche &amp; Porsche.com', yrs:'2024'},
-      {open:'hmi', kind:'mk', logo:'gm.svg', name:'GM HMI Lab', role:'Graduate Researcher · AV interfaces, AR &amp; seat cover', yrs:'2022 — 23'}
+      {open:'b-tractian', kind:'tr', logo:'tractian-white.svg', name:'Tractian', role:'Product Designer · Core platform, new apps &amp; games', yrs:'2025 — Now'},
+      {open:'b-porsche', kind:'po', logo:'porsche-crest.png', name:'Porsche Cars North America', role:'Interaction Design Intern · UX audits, My Porsche &amp; Porsche.com', yrs:'2024'},
+      {open:'b-gatech', kind:'mk', logo:'gatech.svg', name:'Georgia Tech', role:'M.S. Industrial Design · GM HMI Lab, studios &amp; courses', yrs:'2021 — 25'}
     ];
     const EDU = [
       {kind:'mk', logo:'gatech.svg', name:'Georgia Tech', role:'M.S. Industrial Design · UX', yrs:'2021 — 25'},
@@ -211,13 +214,17 @@
       {label:'Tractian', meta:'Now', note:'More of my Tractian work is under NDA — happy to walk through it.', items:[
         {id:'flir', t:'FLIR ACE', s:'AI thermal inspections · Product I own', logo:true}
       ]},
-      {label:'Automotive', meta:'2022 — 2024', items:[
-        {id:'porsche', t:'Porsche Cars North America', s:'210 dealer-site UX audits · My Porsche', img:'assets/thumb/porsche.jpg'},
-        {id:'hmi', t:'GM HMI Lab', s:'Autonomous-vehicle HMI research · AR', img:'assets/thumb/hmi.jpg'},
-        {id:'mbux', t:'Mercedes EQS MBUX Redesign', s:'Two-week sprint · HMI, UI, VR testing', img:'assets/thumb/mercedes.jpg'}
+      {label:'Porsche', meta:'2024', items:[
+        {id:'porsche', t:'Porsche Cars North America', s:'UX audits · My Porsche &amp; Porsche.com', img:'assets/thumb/porsche.jpg'},
+        {id:'porsche-exp', t:'Porsche Digital Experience', s:'Portfolio deck · the work &amp; the team', img:'assets/thumb/pexp.jpg'}
       ]},
-      {label:'Product', meta:'2022', items:[
-        {id:'govase', t:'Go Vase', s:'Sustainable floral packaging · EPDA 2022', img:'assets/thumb/govase.jpg'}
+      {label:'Georgia Tech · GM HMI Lab', meta:'2022 — 23', items:[
+        {id:'av', t:'Autonomous Vehicle HMI &amp; AR', s:'AV interfaces · transparent display · AR', img:'assets/thumb/av.jpg'},
+        {id:'hmi', t:'Comfort+Sport Seat Cover', s:'Research, design &amp; working prototype', img:'assets/thumb/seat-cover.jpg'}
+      ]},
+      {label:'Georgia Tech · Design', meta:'2022', items:[
+        {id:'mbux', t:'Mercedes EQS MBUX Redesign', s:'Two-week sprint · HMI, UI, VR testing', img:'assets/thumb/mercedes.jpg'},
+        {id:'govase', t:'Go Vase', s:'Floral-waste packaging · EPDA 2022', img:'assets/thumb/govase.jpg'}
       ]}
     ];
     const wrow = it => `<button class="row proj" type="button" data-open="${it.id}">
